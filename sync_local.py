@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -31,6 +32,7 @@ def run(cmd: list[str], timeout: int = 90) -> subprocess.CompletedProcess:
         encoding="utf-8",
         errors="replace",
         timeout=timeout,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         creationflags=NO_WINDOW,
     )
 
