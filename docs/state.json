@@ -170,13 +170,13 @@
   "NIKE:4ffe5108d7d54951be4db265c21290af": {
     "brand": "NIKE",
     "name": "跑百巷圣诞跑-驭风跑团",
-    "status": "报名中",
+    "status": "名额已满",
     "event_time": "2026-12-25 18:30 ~ 21:00"
   },
   "NIKE:69b1d1e261214ef18d960d0c58cde298": {
     "brand": "NIKE",
     "name": "CHRISTMAS RUN 🎄🎁 - ANEMOS",
-    "status": "报名中",
+    "status": "名额已满",
     "event_time": "2026-12-25 19:00 ~ 21:00"
   },
   "NIKE:58664d62c18944d8b54b57a3234035fa": {
@@ -442,5 +442,35 @@
     "name": "为那些飞驰的瞬间｜滨江10KM夜跑",
     "status": "已结束",
     "event_time": "2026-11-24 19:00 ~ 21:00"
+  },
+  "adidas:ME261223003": {
+    "brand": "adidas",
+    "name": "NJE800(金银尊)跑者核心药球训练",
+    "status": "报名未开始",
+    "event_time": "2026-12-29 19:00 ~ 21:00"
+  },
+  "adidas:ME261223002": {
+    "brand": "adidas",
+    "name": "NJE800跑者核心药球训练",
+    "status": "报名未开始",
+    "event_time": "2026-12-29 19:00 ~ 21:00"
+  },
+  "adidas:ME261223004": {
+    "brand": "adidas",
+    "name": "NJE800跑者核心小肌群训练",
+    "status": "报名未开始",
+    "event_time": "2027-01-01 19:00 ~ 21:00"
+  },
+  "adidas:ME261223006": {
+    "brand": "adidas",
+    "name": "NJE800(金银尊)宝成桥15K有氧跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-02 14:00 ~ 17:00"
+  },
+  "adidas:ME261223005": {
+    "brand": "adidas",
+    "name": "NJE800宝成桥15K有氧跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-02 14:00 ~ 17:00"
   }
 }
