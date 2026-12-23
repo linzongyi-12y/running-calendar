@@ -6,174 +6,339 @@
   <title>上海跑步活动日历 · adidas / NIKE / ON</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f3f5f8;
       --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #111827;
-      --open-bg: #ecfdf5;
+      --surface-soft: #f8fafc;
+      --glass: rgba(255, 255, 255, 0.82);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --accent: #0f172a;
+      --accent-fg: #ffffff;
+      --open: #10b981;
+      --open-bg: rgba(16, 185, 129, 0.14);
       --open-fg: #047857;
-      --soon-bg: #fffbeb;
+      --soon: #f59e0b;
+      --soon-bg: rgba(245, 158, 11, 0.16);
       --soon-fg: #b45309;
-      --full-bg: #f3f4f6;
-      --full-fg: #4b5563;
-      --dist-bg: #eff6ff;
-      --dist-fg: #1d4ed8;
+      --full-bg: rgba(100, 116, 139, 0.14);
+      --full-fg: #475569;
+      --dist-bg: #2563eb;
+      --dist-fg: #ffffff;
+      --today-bg: #fef2f2;
+      --today-fg: #dc2626;
       --err-bg: #fef2f2;
       --err-fg: #b91c1c;
-      --backdrop: rgba(15, 17, 21, 0.56);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px -8px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 24px 64px -12px rgba(15, 23, 42, 0.28);
+      --backdrop: rgba(15, 23, 42, 0.56);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1115;
-        --surface: #171a21;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #262b36;
-        --accent: #f3f4f6;
-        --open-bg: #064e3b;
+        --bg: #0b0e14;
+        --surface: #131822;
+        --surface-soft: #1a2130;
+        --glass: rgba(19, 24, 34, 0.82);
+        --text: #f8fafc;
+        --text-2: #cbd5e1;
+        --muted: #94a3b8;
+        --border: rgba(248, 250, 252, 0.08);
+        --border-strong: rgba(248, 250, 252, 0.16);
+        --accent: #f8fafc;
+        --accent-fg: #0b0e14;
+        --open-bg: rgba(16, 185, 129, 0.2);
         --open-fg: #6ee7b7;
-        --soon-bg: #451a03;
+        --soon-bg: rgba(245, 158, 11, 0.2);
         --soon-fg: #fcd34d;
-        --full-bg: #1f2430;
-        --full-fg: #9ca3af;
-        --dist-bg: #172554;
-        --dist-fg: #93c5fd;
-        --err-bg: #450a0a;
+        --full-bg: rgba(148, 163, 184, 0.16);
+        --full-fg: #94a3b8;
+        --today-bg: rgba(239, 68, 68, 0.18);
+        --today-fg: #fca5a5;
+        --err-bg: rgba(239, 68, 68, 0.14);
         --err-fg: #fca5a5;
-        --backdrop: rgba(0, 0, 0, 0.72);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 28px 72px -12px rgba(0, 0, 0, 0.72);
+        --backdrop: rgba(0, 0, 0, 0.74);
       }
     }
+
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
+
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 28px 18px 64px;
     }
-    header {
+
+    /* Hero Header */
+    .hero {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--open);
+      box-shadow: 0 0 0 4px var(--open-bg);
     }
     h1 {
       margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.01em;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .stats {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
     }
-    .stat-pill {
+
+    /* KPI Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .stat-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 6px;
     }
-    .stat-pill strong {
-      font-size: 18px;
+    .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .stat-val {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Sticky Frosted Controls */
+    .controls-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      margin-bottom: 20px;
     }
     .controls {
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 10px 12px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .group {
-      display: flex;
+    .seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
     }
     button.pill {
-      border: 1px solid var(--border);
+      border: none;
       background: transparent;
-      color: var(--text);
+      color: var(--text-2);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s;
+    }
+    button.pill:hover {
+      color: var(--text);
     }
     button.pill.active {
       background: var(--accent);
-      color: var(--bg);
-      border-color: var(--accent);
+      color: var(--accent-fg);
       font-weight: 600;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 170px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
     }
     input[type="search"], select {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.15s;
     }
     input[type="search"] {
-      flex: 1 1 180px;
-      min-width: 160px;
+      width: 100%;
+      padding: 8px 12px 8px 34px;
     }
+    select {
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    input[type="search"]:focus, select:focus {
+      border-color: var(--border-strong);
+    }
+
     .errors {
       background: var(--err-bg);
       color: var(--err-fg);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 14px;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: none;
     }
+
+    /* Card Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--muted);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
     .card.ended {
-      opacity: 0.58;
+      opacity: 0.56;
     }
-    .card-top {
+
+    /* Card Cover */
+    .cover {
+      position: relative;
+      height: 158px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+    .cover.cover-adidas { background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%); }
+    .cover.cover-NIKE { background: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #fb923c 100%); }
+    .cover.cover-ON { background: linear-gradient(135deg, #115e59 0%, #0f766e 60%, #14b8a6 100%); }
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover .cover img {
+      transform: scale(1.05);
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.04) 48%, rgba(0, 0, 0, 0.46) 100%);
+      pointer-events: none;
+    }
+    .cover-top {
+      position: absolute;
+      top: 11px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cover-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -187,86 +352,195 @@
     }
     .brand {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: #fff;
-    }
-    .brand-adidas { background: #111827; }
-    .brand-NIKE { background: #ea580c; }
-    .brand-ON { background: #0f766e; }
-    .status {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
       border-radius: 999px;
+      color: #fff;
+      backdrop-filter: blur(8px);
     }
-    .status-open { background: var(--open-bg); color: var(--open-fg); }
-    .status-soon { background: var(--soon-bg); color: var(--soon-fg); }
-    .status-full { background: var(--full-bg); color: var(--full-fg); }
+    .brand-adidas { background: rgba(15, 23, 42, 0.86); }
+    .brand-NIKE { background: rgba(234, 88, 12, 0.92); }
+    .brand-ON { background: rgba(15, 118, 110, 0.92); }
+
     .dist {
       font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+    .dist-modal {
       background: var(--dist-bg);
       color: var(--dist-fg);
-      font-variant-numeric: tabular-nums;
+      box-shadow: none;
     }
-    .quota {
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 12px;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
     }
-    .title {
-      font-size: 15px;
+    .status-open { background: rgba(16, 185, 129, 0.92); color: #ffffff; }
+    .status-soon { background: rgba(245, 158, 11, 0.92); color: #ffffff; }
+    .status-full { background: rgba(15, 23, 42, 0.68); color: rgba(255, 255, 255, 0.9); }
+    .status-open::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    .cover-tag {
+      font-size: 11px;
       font-weight: 600;
-      margin: 0;
-      word-break: break-word;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(8px);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
-    .rows {
+
+    /* Card Body */
+    .card-body {
+      padding: 14px 16px 15px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 13px;
-      color: var(--muted);
+      gap: 10px;
+      flex: 1;
     }
-    .rows strong {
-      color: var(--text);
-      font-weight: 500;
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .extra {
-      margin-top: auto;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-      font-size: 12px;
-      color: var(--muted);
+    .info-list {
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-2);
     }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .info-row svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .info-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .day-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 5px;
+      background: var(--today-bg);
+      color: var(--today-fg);
+      vertical-align: 1px;
+    }
+    .reg-sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Quota Footer */
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .quota-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    .quota-bar {
+      flex: 1;
+      max-width: 96px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .quota-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--open);
+    }
+    .quota-fill.warn { background: #f59e0b; }
+    .quota-fill.full { background: #ef4444; }
+    .quota-txt {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .detail-link {
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .card:hover .detail-link {
+      color: var(--text);
+    }
+
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 48px 16px;
+      padding: 64px 16px;
       grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
     }
     footer {
-      margin-top: 28px;
+      margin-top: 36px;
       font-size: 12px;
       color: var(--muted);
       text-align: center;
     }
 
-    /* 详情弹窗 */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: var(--backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -279,65 +553,87 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 22px;
       width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
+      max-width: 660px;
+      max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalIn 0.18s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-hero {
+      position: relative;
+      min-height: 76px;
     }
     .modal-cover {
       width: 100%;
-      max-height: 260px;
+      max-height: 270px;
       object-fit: cover;
       display: block;
-      background: var(--bg);
-    }
-    .modal-body {
-      padding: 18px 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .modal-title {
-      margin: 6px 0 0;
-      font-size: 19px;
-      line-height: 1.35;
+      background: var(--surface-soft);
     }
     .close-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-    .detail-kv {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 14px;
-      font-size: 13px;
-      background: var(--bg);
+      place-items: center;
+    }
+    .close-btn:hover {
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .modal-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-title {
+      margin: 8px 0 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .detail-box {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
     }
-    .detail-kv dt {
+    .detail-box.wide {
+      grid-column: 1 / -1;
+    }
+    .detail-k {
+      font-size: 11px;
+      font-weight: 600;
       color: var(--muted);
-      white-space: nowrap;
+      margin-bottom: 3px;
     }
-    .detail-kv dd {
-      margin: 0;
+    .detail-v {
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text);
       word-break: break-word;
     }
@@ -345,8 +641,8 @@
       font-size: 14px;
       white-space: pre-line;
       word-break: break-word;
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--text-2);
+      line-height: 1.7;
     }
     .detail-imgs {
       display: flex;
@@ -355,57 +651,76 @@
     }
     .detail-imgs img {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       display: block;
     }
     .modal-tip {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 18px 12px 48px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .controls-wrap { position: static; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .modal-body { padding: 16px 16px 20px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <section class="hero">
       <div>
-        <h1 id="page-title">跑步活动日历</h1>
-        <div class="meta" id="updated-at">正在加载数据…</div>
+        <div class="eyebrow"><span class="live-dot"></span><span id="city-en">RUNNING CALENDAR</span></div>
+        <h1 id="page-title">上海跑步活动日历</h1>
+        <div class="hero-meta">
+          <span id="updated-at">正在加载数据…</span>
+          <span>·</span>
+          <span>点击卡片查看完整路线与海报</span>
+        </div>
       </div>
-      <div class="meta">点击任意卡片查看详情 · 报名请前往对应品牌微信小程序</div>
-    </header>
+    </section>
 
     <div class="stats" id="stats"></div>
     <div class="errors" id="errors"></div>
 
-    <div class="controls">
-      <div class="group" id="brand-filters">
-        <button class="pill active" data-brand="ALL">全部品牌</button>
-        <button class="pill" data-brand="adidas">adidas</button>
-        <button class="pill" data-brand="NIKE">NIKE</button>
-        <button class="pill" data-brand="ON">ON</button>
+    <div class="controls-wrap">
+      <div class="controls">
+        <div class="seg" id="brand-filters">
+          <button class="pill active" data-brand="ALL">全部品牌</button>
+          <button class="pill" data-brand="adidas">adidas</button>
+          <button class="pill" data-brand="NIKE">NIKE</button>
+          <button class="pill" data-brand="ON">ON</button>
+        </div>
+        <div class="seg" id="status-filters">
+          <button class="pill active" data-status="ACTIVE">未结束</button>
+          <button class="pill" data-status="OPEN">可报名</button>
+          <button class="pill" data-status="SOON">未开始</button>
+          <button class="pill" data-status="ALL">含已结束</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="搜索活动、跑团、地点或公里数…">
+        </div>
+        <select id="sort" aria-label="排序方式">
+          <option value="event">按活动时间</option>
+          <option value="reg">按开放报名时间</option>
+          <option value="dist_asc">公里数：短 → 长</option>
+          <option value="dist_desc">公里数：长 → 短</option>
+          <option value="brand">按品牌分组</option>
+        </select>
       </div>
-      <div class="group" id="status-filters">
-        <button class="pill active" data-status="ACTIVE">未结束</button>
-        <button class="pill" data-status="OPEN">可报名</button>
-        <button class="pill" data-status="SOON">未开始</button>
-        <button class="pill" data-status="ALL">含已结束</button>
-      </div>
-      <input type="search" id="search" placeholder="搜索活动名、跑团或地点…">
-      <select id="sort">
-        <option value="event">按活动时间</option>
-        <option value="reg">按开放报名时间</option>
-        <option value="dist_asc">按公里数（短→长）</option>
-        <option value="dist_desc">按公里数（长→短）</option>
-        <option value="brand">按品牌分组</option>
-      </select>
     </div>
 
     <div class="grid" id="grid"></div>
 
-    <footer>数据由定时任务抓取各品牌公开接口生成</footer>
+    <footer>数据由定时任务自动抓取各品牌公开接口 · 报名请前往对应品牌微信小程序</footer>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
@@ -419,6 +734,12 @@
       ON: "微信搜索「On昂跑」小程序",
     };
 
+    const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+    const ICON_CAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+    const ICON_CLOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+    const ICON_PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.6-6-10a6 6 0 1 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+
     const state = {
       data: null,
       byKey: new Map(),
@@ -428,14 +749,6 @@
       sort: "event",
     };
 
-    function statusClass(a) {
-      if (!a.active) return "status-full";
-      const s = a.status || "";
-      if (s.includes("进行中") || s === "报名中") return "status-open";
-      if (s.includes("报名未开始") || s.includes("即将")) return "status-soon";
-      return "status-full";
-    }
-
     function esc(str) {
       return String(str ?? "")
         .replaceAll("&", "&amp;")
@@ -444,16 +757,99 @@
         .replaceAll('"', "&quot;");
     }
 
+    function isOpen(a) {
+      return a.active && ((a.status || "").includes("进行中") || a.status === "报名中");
+    }
+
+    function isSoon(a) {
+      return a.active && ((a.status || "").includes("报名未开始") || (a.status || "").includes("即将"));
+    }
+
+    function statusClass(a) {
+      if (!a.active) return "status-full";
+      if (isOpen(a)) return "status-open";
+      if (isSoon(a)) return "status-soon";
+      return "status-full";
+    }
+
+    function cnTodayStr() {
+      const now = new Date();
+      const cn = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+      return cn.toISOString().slice(0, 10);
+    }
+
+    function formatEventTime(raw) {
+      if (!raw) return { chip: "", text: "" };
+      const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})\s+(.*)$/);
+      if (!m) return { chip: "", text: raw };
+      const dateStr = `${m[1]}-${m[2]}-${m[3]}`;
+      const d = new Date(`${dateStr}T00:00:00+08:00`);
+      const wd = WEEKDAYS[d.getDay()] || "";
+      const today = cnTodayStr();
+      const tomorrowDate = new Date(`${today}T00:00:00+08:00`);
+      tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+      const tomorrow = tomorrowDate.toISOString().slice(0, 10);
+      let chip = "";
+      if (dateStr === today) chip = "今天";
+      else if (dateStr === tomorrow) chip = "明天";
+      const timePart = m[4].replace(/\s*~\s*/, "–");
+      return { chip, text: `${Number(m[2])}/${Number(m[3])} ${wd} · ${timePart}` };
+    }
+
+    function formatShortTime(raw) {
+      if (!raw) return "";
+      const m = raw.match(/^\d{4}-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/);
+      return m ? `${Number(m[1])}/${Number(m[2])} ${m[3]}` : raw;
+    }
+
+    function parseQuota(q) {
+      if (!q) return null;
+      const m = q.match(/^(\d+)\s*\/\s*(\d+)$/);
+      if (!m) return { label: q, ratio: null };
+      const used = Number(m[1]);
+      const limit = Number(m[2]);
+      const ratio = limit > 0 ? Math.min(1, used / limit) : 0;
+      const cls = ratio >= 1 ? "full" : ratio >= 0.8 ? "warn" : "";
+      return { label: `已报 ${used}/${limit}`, ratio, cls };
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll("#brand-filters button").forEach(b => b.classList.toggle("active", b.dataset.brand === state.brand));
+      document.querySelectorAll("#status-filters button").forEach(b => b.classList.toggle("active", b.dataset.status === state.status));
+    }
+
     function renderStats(activities) {
       const active = activities.filter(a => a.active);
+      const openCount = active.filter(isOpen).length;
+      const soonCount = active.filter(isSoon).length;
       const counts = { adidas: 0, NIKE: 0, ON: 0 };
       for (const a of active) counts[a.brand] = (counts[a.brand] || 0) + 1;
-      document.getElementById("stats").innerHTML = `
-        <div class="stat-pill"><span>未结束总计</span><strong>${active.length}</strong></div>
-        <div class="stat-pill"><span>adidas</span><strong>${counts.adidas}</strong></div>
-        <div class="stat-pill"><span>NIKE</span><strong>${counts.NIKE}</strong></div>
-        <div class="stat-pill"><span>ON</span><strong>${counts.ON}</strong></div>
-      `;
+
+      const items = [
+        { id: "open", label: "现在可报名", val: openCount, dot: "#10b981", action: () => { state.brand = "ALL"; state.status = "OPEN"; } },
+        { id: "soon", label: "即将开放", val: soonCount, dot: "#f59e0b", action: () => { state.brand = "ALL"; state.status = "SOON"; } },
+        { id: "adidas", label: "adidas", val: counts.adidas, dot: "#18181b", action: () => { state.brand = "adidas"; state.status = "ACTIVE"; } },
+        { id: "NIKE", label: "NIKE", val: counts.NIKE, dot: "#ea580c", action: () => { state.brand = "NIKE"; state.status = "ACTIVE"; } },
+        { id: "ON", label: "ON", val: counts.ON, dot: "#0f766e", action: () => { state.brand = "ON"; state.status = "ACTIVE"; } },
+      ];
+
+      const container = document.getElementById("stats");
+      container.innerHTML = items.map(it => `
+        <button class="stat-card" data-stat="${it.id}" type="button">
+          <div class="stat-label"><span class="stat-dot" style="background:${it.dot}"></span>${it.label}</div>
+          <div class="stat-val">${it.val}</div>
+        </button>
+      `).join("");
+
+      container.onclick = e => {
+        const card = e.target.closest(".stat-card[data-stat]");
+        if (!card) return;
+        const found = items.find(i => i.id === card.dataset.stat);
+        if (!found) return;
+        found.action();
+        syncFilterButtons();
+        render();
+      };
     }
 
     function openDetail(key) {
@@ -461,32 +857,33 @@
       if (!a) return;
       const modal = document.getElementById("modal");
       const imgs = (a.images || []).filter(u => u && u !== a.cover);
+      const ev = formatEventTime(a.event_time);
       modal.innerHTML = `
-        ${a.cover ? `<img class="modal-cover" src="${esc(a.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        <div class="modal-hero">
+          <button class="close-btn" id="modal-close" aria-label="关闭">×</button>
+          ${a.cover ? `<img class="modal-cover" src="${esc(a.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        </div>
         <div class="modal-body">
-          <div class="modal-head">
-            <div>
-              <div class="badges">
-                <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
-                ${a.distance ? `<span class="dist">${esc(a.distance)}</span>` : ""}
-                <span class="status ${statusClass(a)}">${esc(a.status)}</span>
-                ${a.quota ? `<span class="quota">名额 ${esc(a.quota)}</span>` : ""}
-              </div>
-              <h2 class="modal-title">${esc(a.name)}</h2>
+          <div>
+            <div class="badges">
+              <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
+              ${a.distance ? `<span class="dist dist-modal">${esc(a.distance)}</span>` : ""}
+              <span class="status ${statusClass(a)}">${esc(a.status)}</span>
             </div>
-            <button class="close-btn" id="modal-close" aria-label="关闭">×</button>
+            <h2 class="modal-title">${esc(a.name)}</h2>
           </div>
-          <dl class="detail-kv">
-            ${a.distance ? `<dt>跑步距离</dt><dd>${esc(a.distance)}</dd>` : ""}
-            ${a.event_time ? `<dt>活动时间</dt><dd>${esc(a.event_time)}</dd>` : ""}
-            ${a.reg_begin ? `<dt>报名时间</dt><dd>${esc(a.reg_begin)}${a.reg_end ? ` ~ ${esc(a.reg_end)}` : ""}</dd>` : ""}
-            ${a.location ? `<dt>活动地点</dt><dd>${esc(a.location)}</dd>` : ""}
-            ${a.extra ? `<dt>活动类型</dt><dd>${esc(a.extra)}</dd>` : ""}
-            <dt>活动编号</dt><dd>${esc(a.id)}</dd>
-          </dl>
-          ${a.description ? `<div class="detail-desc">${esc(a.description)}</div>` : `<div class="meta">该活动接口未提供文字介绍${imgs.length ? "，请查看下方海报" : ""}。</div>`}
+
+          <div class="detail-grid">
+            ${a.event_time ? `<div class="detail-box"><div class="detail-k">活动时间</div><div class="detail-v">${ev.chip ? `<span class="day-chip">${ev.chip}</span>` : ""}${esc(ev.text || a.event_time)}</div></div>` : ""}
+            ${a.reg_begin ? `<div class="detail-box"><div class="detail-k">报名窗口</div><div class="detail-v">${esc(formatShortTime(a.reg_begin))}${a.reg_end ? ` ~ ${esc(formatShortTime(a.reg_end))}` : ""}</div></div>` : ""}
+            ${a.distance ? `<div class="detail-box"><div class="detail-k">跑步距离</div><div class="detail-v">${esc(a.distance)}</div></div>` : ""}
+            ${a.quota ? `<div class="detail-box"><div class="detail-k">名额情况</div><div class="detail-v">${esc(a.quota)}</div></div>` : ""}
+            ${a.location ? `<div class="detail-box wide"><div class="detail-k">活动地点</div><div class="detail-v">${esc(a.location)}</div></div>` : ""}
+          </div>
+
+          ${a.description ? `<div class="detail-desc">${esc(a.description)}</div>` : `<div class="reg-sub">该活动接口未提供文字介绍${imgs.length ? "，请查看下方海报" : ""}。</div>`}
           ${imgs.length ? `<div class="detail-imgs">${imgs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>`).join("")}</div>` : ""}
-          <div class="modal-tip">报名入口：${esc(MINI_PROGRAM_HINT[a.brand] || "对应品牌微信小程序")}</div>
+          <div class="modal-tip">报名入口：<strong>${esc(MINI_PROGRAM_HINT[a.brand] || "对应品牌微信小程序")}</strong></div>
         </div>
       `;
       document.getElementById("modal-backdrop").classList.add("open");
@@ -503,13 +900,14 @@
       const grid = document.getElementById("grid");
       if (!state.data) return;
       const q = state.query.trim().toLowerCase();
+
       let list = state.data.activities.filter(a => {
         if (state.brand !== "ALL" && a.brand !== state.brand) return false;
         if (state.status === "ACTIVE" && !a.active) return false;
-        if (state.status === "OPEN" && !(a.active && (a.status.includes("进行中") || a.status === "报名中"))) return false;
-        if (state.status === "SOON" && !(a.active && (a.status.includes("报名未开始") || a.status.includes("即将")))) return false;
+        if (state.status === "OPEN" && !isOpen(a)) return false;
+        if (state.status === "SOON" && !isSoon(a)) return false;
         if (q) {
-          const hay = `${a.brand} ${a.name} ${a.location} ${a.extra} ${a.status} ${a.description || ""}`.toLowerCase();
+          const hay = `${a.brand} ${a.name} ${a.location} ${a.extra} ${a.distance || ""} ${a.status} ${a.description || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -530,25 +928,39 @@
 
       grid.innerHTML = list.map(a => {
         const key = `${a.brand}:${a.id}`;
+        const ev = formatEventTime(a.event_time);
+        const quota = parseQuota(a.quota);
+        const regText = a.reg_begin
+          ? `报名 ${formatShortTime(a.reg_begin)}${a.reg_end ? ` ~ ${formatShortTime(a.reg_end)}` : ""}`
+          : "";
         return `
         <article class="card ${a.active ? "" : "ended"}" data-key="${esc(key)}">
-          <div class="card-top">
-            <div class="badges">
-              <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
-              ${a.distance ? `<span class="dist">${esc(a.distance)}</span>` : ""}
-              ${a.quota ? `<span class="quota">${esc(a.quota)}</span>` : ""}
+          <div class="cover cover-${esc(a.brand)}">
+            ${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+            <div class="cover-top">
+              <div class="badges">
+                <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
+                ${a.distance ? `<span class="dist">${esc(a.distance)}</span>` : ""}
+              </div>
+              <span class="status ${statusClass(a)}">${esc(a.status)}</span>
             </div>
-            <span class="status ${statusClass(a)}">${esc(a.status)}</span>
+            ${a.extra ? `<div class="cover-bottom"><span class="cover-tag">${esc(a.extra)}</span></div>` : ""}
           </div>
-          <h2 class="title">${esc(a.name)}</h2>
-          <div class="rows">
-            ${a.event_time ? `<div>活动时间：<strong>${esc(a.event_time)}</strong></div>` : ""}
-            ${a.reg_begin ? `<div>开放报名：<strong>${esc(a.reg_begin)}</strong>${a.reg_end ? ` ~ ${esc(a.reg_end)}` : ""}</div>` : ""}
-            ${a.location ? `<div>活动地点：${esc(a.location)}</div>` : ""}
-          </div>
-          <div class="extra">
-            <span>${esc(a.extra || "点击查看详情")}</span>
-            <span>查看详情 ›</span>
+          <div class="card-body">
+            <h2 class="title">${esc(a.name)}</h2>
+            <div class="info-list">
+              ${ev.text ? `<div class="info-row">${ICON_CAL}<span class="info-text">${ev.chip ? `<span class="day-chip">${ev.chip}</span>` : ""}${esc(ev.text)}</span></div>` : ""}
+              ${regText ? `<div class="info-row">${ICON_CLOCK}<span class="info-text reg-sub">${esc(regText)}</span></div>` : ""}
+              ${a.location ? `<div class="info-row">${ICON_PIN}<span class="info-text">${esc(a.location)}</span></div>` : ""}
+            </div>
+            <div class="card-foot">
+              <div class="quota-wrap">
+                ${quota ? (quota.ratio !== null
+                  ? `<div class="quota-bar"><div class="quota-fill ${quota.cls}" style="width:${Math.round(quota.ratio * 100)}%"></div></div><span class="quota-txt">${esc(quota.label)}</span>`
+                  : `<span class="quota-txt">${esc(quota.label)}</span>`) : `<span class="quota-txt">查看活动详情</span>`}
+              </div>
+              <span class="detail-link">详情 ›</span>
+            </div>
           </div>
         </article>`;
       }).join("");
@@ -571,7 +983,7 @@
       const btn = e.target.closest("button[data-brand]");
       if (!btn) return;
       state.brand = btn.dataset.brand;
-      document.querySelectorAll("#brand-filters button").forEach(b => b.classList.toggle("active", b === btn));
+      syncFilterButtons();
       render();
     });
 
@@ -579,7 +991,7 @@
       const btn = e.target.closest("button[data-status]");
       if (!btn) return;
       state.status = btn.dataset.status;
-      document.querySelectorAll("#status-filters button").forEach(b => b.classList.toggle("active", b === btn));
+      syncFilterButtons();
       render();
     });
 
@@ -603,7 +1015,7 @@
         state.byKey.clear();
         for (const a of data.activities || []) state.byKey.set(`${a.brand}:${a.id}`, a);
         document.getElementById("page-title").textContent = `${data.city || ""}跑步活动日历`;
-        document.getElementById("updated-at").textContent = `最近更新：${data.updated_at}（北京时间）`;
+        document.getElementById("updated-at").textContent = `最近同步 ${data.updated_at}（北京时间）`;
         renderStats(data.activities || []);
         const errs = Object.entries(data.errors || {});
         if (errs.length) {
@@ -616,7 +1028,7 @@
       .catch(err => {
         document.getElementById("updated-at").textContent = "加载 data.json 失败";
         document.getElementById("grid").innerHTML =
-          `<div class="empty">无法加载数据（${esc(err.message)}）。本地预览请用 <code>python -m http.server -d docs 8000</code> 打开，不要直接双击 HTML 文件。</div>`;
+          `<div class="empty">无法加载数据（${esc(err.message)}）。本地预览请用 <code>python -m http.server -d docs 8000</code> 打开。</div>`;
       });
   </script>
 </body>
