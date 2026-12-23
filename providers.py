@@ -11,7 +11,9 @@ import json
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+TZ_CN = timezone(timedelta(hours=8))
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 TIMEOUT = 15
@@ -59,17 +61,22 @@ def _city_match(candidate: str, target: str) -> bool:
 def _fmt_epoch(ts: int | float | None) -> str:
     if not ts:
         return ""
-    return datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M")
+    return datetime.fromtimestamp(ts, tz=TZ_CN).strftime("%Y-%m-%d %H:%M")
 
 
-def _fmt_dt(raw: str) -> str:
+def _parse_dt(raw: str) -> datetime | None:
     s = raw.replace("/", "-").strip()
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
-            return datetime.strptime(s, fmt).strftime("%Y-%m-%d %H:%M")
+            return datetime.strptime(s, fmt).replace(tzinfo=TZ_CN)
         except ValueError:
             pass
-    return s[:16]
+    return None
+
+
+def _fmt_dt(raw: str) -> str:
+    dt = _parse_dt(raw)
+    return dt.strftime("%Y-%m-%d %H:%M") if dt else raw.replace("/", "-").strip()[:16]
 
 
 def _fmt_range(start: str, end: str) -> str:
@@ -152,16 +159,28 @@ def fetch_nike(city: str) -> list[Activity]:
     )
     resp = _json_request(f"{NIKE_URL}?{qs}")
     items = (resp.get("data") or {}).get("data") or []
+    now = datetime.now(TZ_CN)
     result: list[Activity] = []
     for x in items:
-        status = (x.get("Status") or "").strip()
-        active = "结束" not in status
+        raw_status = (x.get("Status") or "").strip()
+        end_dt = _parse_dt(x.get("EndTime") or "")
+        reg_begin_dt = _parse_dt(x.get("ReBeginTime") or "")
+        reg_end_dt = _parse_dt(x.get("ReEndTime") or "")
+        # 跑百巷列表接口把未开始报名的活动也标成「报名中」，需按北京时间对比报名窗口
+        if "结束" in raw_status or (end_dt and now > end_dt):
+            status, active = "已结束", False
+        elif reg_begin_dt and now < reg_begin_dt:
+            status, active = "报名未开始", True
+        elif reg_end_dt and now > reg_end_dt:
+            status, active = "报名截止", True
+        else:
+            status, active = raw_status or "报名中", True
         result.append(
             Activity(
                 brand="NIKE",
                 id=str(x.get("Id", "")),
                 name=(x.get("Name") or "").strip(),
-                status=status or "未知",
+                status=status,
                 active=active,
                 event_time=_fmt_range(x.get("BeginTime") or "", x.get("EndTime") or ""),
                 reg_begin=_fmt_dt(x.get("ReBeginTime") or ""),
