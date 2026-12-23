@@ -1,0 +1,15 @@
+# 多品牌跑步活动监控配置（仅查询与通知，不自动报名）
+
+[monitor]
+# 关注的城市名称（自动匹配各品牌的城市代码/名称，如 "上海"、"北京"、"广州"、"成都"）
+city = "上海"
+# 启用的品牌：支持 adidas、nike、on（Saucony 接口带 sign 签名且列表为图片海报，暂不支持免签查询）
+brands = ["adidas", "nike", "on"]
+# watch 模式下的检查间隔（分钟）
+interval_minutes = 30
+# 已记录的活动状态变化时（如「报名未开始」变为「报名进行中」）是否也推送通知
+notify_on_status_change = true
+
+[notify]
+# https://www.pushplus.plus 微信扫码登录后获取的 token；留空则只在终端输出
+pushplus_token = ""

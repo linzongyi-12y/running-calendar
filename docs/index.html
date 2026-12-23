@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海跑步活动日历 · adidas / NIKE / ON</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --open-bg: #ecfdf5;
+      --open-fg: #047857;
+      --soon-bg: #fffbeb;
+      --soon-fg: #b45309;
+      --full-bg: #f3f4f6;
+      --full-fg: #4b5563;
+      --err-bg: #fef2f2;
+      --err-fg: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #262b36;
+        --accent: #f3f4f6;
+        --open-bg: #064e3b;
+        --open-fg: #6ee7b7;
+        --soon-bg: #451a03;
+        --soon-fg: #fcd34d;
+        --full-bg: #1f2430;
+        --full-fg: #9ca3af;
+        --err-bg: #450a0a;
+        --err-fg: #fca5a5;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .stat-pill strong {
+      font-size: 18px;
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    button.pill {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.pill.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    input[type="search"], select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="search"] {
+      flex: 1 1 180px;
+      min-width: 160px;
+    }
+    .errors {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.ended {
+      opacity: 0.58;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .brand-adidas { background: #111827; }
+    .brand-NIKE { background: #ea580c; }
+    .brand-ON { background: #0f766e; }
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-open { background: var(--open-bg); color: var(--open-fg); }
+    .status-soon { background: var(--soon-bg); color: var(--soon-fg); }
+    .status-full { background: var(--full-bg); color: var(--full-fg); }
+    .title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      word-break: break-word;
+    }
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .rows strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .extra {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      grid-column: 1 / -1;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="page-title">跑步活动日历</h1>
+        <div class="meta" id="updated-at">正在加载数据…</div>
+      </div>
+      <div class="meta">仅展示公开活动信息，报名请前往对应品牌微信小程序</div>
+    </header>
+
+    <div class="stats" id="stats"></div>
+    <div class="errors" id="errors"></div>
+
+    <div class="controls">
+      <div class="group" id="brand-filters">
+        <button class="pill active" data-brand="ALL">全部品牌</button>
+        <button class="pill" data-brand="adidas">adidas</button>
+        <button class="pill" data-brand="NIKE">NIKE</button>
+        <button class="pill" data-brand="ON">ON</button>
+      </div>
+      <div class="group" id="status-filters">
+        <button class="pill active" data-status="ACTIVE">未结束</button>
+        <button class="pill" data-status="OPEN">可报名</button>
+        <button class="pill" data-status="SOON">未开始</button>
+        <button class="pill" data-status="ALL">含已结束</button>
+      </div>
+      <input type="search" id="search" placeholder="搜索活动名、跑团或地点…">
+      <select id="sort">
+        <option value="event">按活动时间</option>
+        <option value="reg">按开放报名时间</option>
+        <option value="brand">按品牌分组</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>数据由 GitHub Actions 定时抓取各品牌公开接口生成</footer>
+  </div>
+
+  <script>
+    const state = {
+      data: null,
+      brand: "ALL",
+      status: "ACTIVE",
+      query: "",
+      sort: "event",
+    };
+
+    function statusClass(a) {
+      if (!a.active) return "status-full";
+      const s = a.status || "";
+      if (s.includes("进行中") || s === "报名中") return "status-open";
+      if (s.includes("未开始") || s.includes("即将")) return "status-soon";
+      return "status-full";
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderStats(activities) {
+      const active = activities.filter(a => a.active);
+      const counts = { adidas: 0, NIKE: 0, ON: 0 };
+      for (const a of active) counts[a.brand] = (counts[a.brand] || 0) + 1;
+      document.getElementById("stats").innerHTML = `
+        <div class="stat-pill"><span>未结束总计</span><strong>${active.length}</strong></div>
+        <div class="stat-pill"><span>adidas</span><strong>${counts.adidas}</strong></div>
+        <div class="stat-pill"><span>NIKE</span><strong>${counts.NIKE}</strong></div>
+        <div class="stat-pill"><span>ON</span><strong>${counts.ON}</strong></div>
+      `;
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      if (!state.data) return;
+      const q = state.query.trim().toLowerCase();
+      let list = state.data.activities.filter(a => {
+        if (state.brand !== "ALL" && a.brand !== state.brand) return false;
+        if (state.status === "ACTIVE" && !a.active) return false;
+        if (state.status === "OPEN" && !(a.active && (a.status.includes("进行中") || a.status === "报名中"))) return false;
+        if (state.status === "SOON" && !(a.active && (a.status.includes("未开始") || a.status.includes("即将")))) return false;
+        if (q) {
+          const hay = `${a.brand} ${a.name} ${a.location} ${a.extra} ${a.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list = [...list].sort((a, b) => {
+        if (state.sort === "reg") return (a.reg_begin || "9").localeCompare(b.reg_begin || "9");
+        if (state.sort === "brand") return a.brand.localeCompare(b.brand) || (a.event_time || "9").localeCompare(b.event_time || "9");
+        return (a.event_time || "9").localeCompare(b.event_time || "9");
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">没有符合筛选条件的活动</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(a => `
+        <article class="card ${a.active ? "" : "ended"}">
+          <div class="card-top">
+            <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
+            <span class="status ${statusClass(a)}">${esc(a.status)}</span>
+          </div>
+          <h2 class="title">${esc(a.name)}</h2>
+          <div class="rows">
+            ${a.event_time ? `<div>活动时间：<strong>${esc(a.event_time)}</strong></div>` : ""}
+            ${a.reg_begin ? `<div>开放报名：<strong>${esc(a.reg_begin)}</strong>${a.reg_end ? ` ~ ${esc(a.reg_end)}` : ""}</div>` : ""}
+            ${a.location ? `<div>活动地点：${esc(a.location)}</div>` : ""}
+          </div>
+          ${a.extra ? `<div class="extra"><span>${esc(a.extra)}</span><span>#${esc(a.id)}</span></div>` : ""}
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("brand-filters").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-brand]");
+      if (!btn) return;
+      state.brand = btn.dataset.brand;
+      document.querySelectorAll("#brand-filters button").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("status-filters").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-status]");
+      if (!btn) return;
+      state.status = btn.dataset.status;
+      document.querySelectorAll("#status-filters button").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("search").addEventListener("input", e => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById("sort").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    fetch("./data.json", { cache: "no-store" })
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(data => {
+        state.data = data;
+        document.getElementById("page-title").textContent = `${data.city || ""}跑步活动日历`;
+        document.getElementById("updated-at").textContent = `最近更新：${data.updated_at}（北京时间）`;
+        renderStats(data.activities || []);
+        const errs = Object.entries(data.errors || {});
+        if (errs.length) {
+          const box = document.getElementById("errors");
+          box.style.display = "block";
+          box.innerHTML = "部分品牌本次抓取失败：" + errs.map(([k, v]) => `<strong>${esc(k)}</strong> (${esc(v)})`).join("；");
+        }
+        render();
+      })
+      .catch(err => {
+        document.getElementById("updated-at").textContent = "加载 data.json 失败";
+        document.getElementById("grid").innerHTML =
+          `<div class="empty">无法加载数据（${esc(err.message)}）。本地预览请用 <code>python -m http.server -d docs 8000</code> 打开，不要直接双击 HTML 文件。</div>`;
+      });
+  </script>
+</body>
+</html>
