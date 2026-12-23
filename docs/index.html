@@ -18,6 +18,8 @@
       --soon-fg: #b45309;
       --full-bg: #f3f4f6;
       --full-fg: #4b5563;
+      --dist-bg: #eff6ff;
+      --dist-fg: #1d4ed8;
       --err-bg: #fef2f2;
       --err-fg: #b91c1c;
       --backdrop: rgba(15, 17, 21, 0.56);
@@ -36,6 +38,8 @@
         --soon-fg: #fcd34d;
         --full-bg: #1f2430;
         --full-fg: #9ca3af;
+        --dist-bg: #172554;
+        --dist-fg: #93c5fd;
         --err-bg: #450a0a;
         --err-fg: #fca5a5;
         --backdrop: rgba(0, 0, 0, 0.72);
@@ -201,6 +205,15 @@
     .status-open { background: var(--open-bg); color: var(--open-fg); }
     .status-soon { background: var(--soon-bg); color: var(--soon-fg); }
     .status-full { background: var(--full-bg); color: var(--full-fg); }
+    .dist {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--dist-bg);
+      color: var(--dist-fg);
+      font-variant-numeric: tabular-nums;
+    }
     .quota {
       font-size: 12px;
       color: var(--muted);
@@ -384,6 +397,8 @@
       <select id="sort">
         <option value="event">按活动时间</option>
         <option value="reg">按开放报名时间</option>
+        <option value="dist_asc">按公里数（短→长）</option>
+        <option value="dist_desc">按公里数（长→短）</option>
         <option value="brand">按品牌分组</option>
       </select>
     </div>
@@ -453,6 +468,7 @@
             <div>
               <div class="badges">
                 <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
+                ${a.distance ? `<span class="dist">${esc(a.distance)}</span>` : ""}
                 <span class="status ${statusClass(a)}">${esc(a.status)}</span>
                 ${a.quota ? `<span class="quota">名额 ${esc(a.quota)}</span>` : ""}
               </div>
@@ -461,6 +477,7 @@
             <button class="close-btn" id="modal-close" aria-label="关闭">×</button>
           </div>
           <dl class="detail-kv">
+            ${a.distance ? `<dt>跑步距离</dt><dd>${esc(a.distance)}</dd>` : ""}
             ${a.event_time ? `<dt>活动时间</dt><dd>${esc(a.event_time)}</dd>` : ""}
             ${a.reg_begin ? `<dt>报名时间</dt><dd>${esc(a.reg_begin)}${a.reg_end ? ` ~ ${esc(a.reg_end)}` : ""}</dd>` : ""}
             ${a.location ? `<dt>活动地点</dt><dd>${esc(a.location)}</dd>` : ""}
@@ -500,6 +517,8 @@
 
       list = [...list].sort((a, b) => {
         if (state.sort === "reg") return (a.reg_begin || "9").localeCompare(b.reg_begin || "9");
+        if (state.sort === "dist_asc") return (a.distance_km ?? 9999) - (b.distance_km ?? 9999) || (a.event_time || "9").localeCompare(b.event_time || "9");
+        if (state.sort === "dist_desc") return (b.distance_km ?? -1) - (a.distance_km ?? -1) || (a.event_time || "9").localeCompare(b.event_time || "9");
         if (state.sort === "brand") return a.brand.localeCompare(b.brand) || (a.event_time || "9").localeCompare(b.event_time || "9");
         return (a.event_time || "9").localeCompare(b.event_time || "9");
       });
@@ -516,6 +535,7 @@
           <div class="card-top">
             <div class="badges">
               <span class="brand brand-${esc(a.brand)}">${esc(a.brand)}</span>
+              ${a.distance ? `<span class="dist">${esc(a.distance)}</span>` : ""}
               ${a.quota ? `<span class="quota">${esc(a.quota)}</span>` : ""}
             </div>
             <span class="status ${statusClass(a)}">${esc(a.status)}</span>

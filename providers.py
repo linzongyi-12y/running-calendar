@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +32,8 @@ class Activity:
     reg_end: str
     location: str
     extra: str = ""
+    distance: str = ""
+    distance_km: float | None = None
     quota: str = ""
     cover: str = ""
     description: str = ""
@@ -91,6 +94,38 @@ def _fmt_range(start: str, end: str) -> str:
     if s and e:
         return f"{s} ~ {e}"
     return s or e
+
+
+_DIST_NUM_RE = re.compile(r"(?<![A-Za-z0-9.])(\d{1,2}(?:\.\d)?)\s*(?:km|KM|Km|k|K|公里|千米)(?![A-Za-z])")
+
+
+def _fmt_km(val: float) -> str:
+    return f"{int(val)} km" if val == int(val) else f"{val:g} km"
+
+
+def _extract_distance(mileage: object, name: str, description: str) -> tuple[str, float | None]:
+    # 1. 优先使用接口结构化里程字段（如 NIKE Mileage）
+    if mileage not in (None, "", 0, "0"):
+        try:
+            v = float(mileage)
+            if 0 < v <= 200:
+                return _fmt_km(v), round(v, 1)
+        except (TypeError, ValueError):
+            pass
+    # 2. 其次从标题与活动介绍提取明确公里数
+    for text in (name, description):
+        m = _DIST_NUM_RE.search(text or "")
+        if m:
+            v = float(m.group(1))
+            if 1 <= v <= 100:
+                return _fmt_km(v), round(v, 1)
+    # 3. 兜底半马 / 全马关键词
+    joined = f"{name} {description}"
+    if "半马" in joined or "半程马拉松" in joined:
+        return "21.1 km", 21.1
+    if "全马" in joined or "全程马拉松" in joined:
+        return "42.2 km", 42.2
+    return "", None
 
 
 # ---------- adidas (adiClub) ----------
@@ -168,11 +203,13 @@ def fetch_adidas(city: str) -> list[Activity]:
         quota = ""
         if det.get("signLimitNums"):
             quota = f"{det.get('signNums', 0)}/{det['signLimitNums']}"
+        name = (x.get("campaignName") or "").strip()
+        dist_label, dist_km = _extract_distance(None, name, desc)
         result.append(
             Activity(
                 brand="adidas",
                 id=code,
-                name=(x.get("campaignName") or "").strip(),
+                name=name,
                 status=status_name,
                 active=ex_status != "ended",
                 event_time=_fmt_range(x.get("campaignEffectiveTime") or "", x.get("campaignExpireTime") or ""),
@@ -180,6 +217,8 @@ def fetch_adidas(city: str) -> list[Activity]:
                 reg_end=(x.get("signEndTime") or "")[:16],
                 location=(det.get("detailAddress") or x.get("detailAddress") or x.get("cityName") or "").strip(),
                 extra=x.get("exerciseTagName") or "",
+                distance=dist_label,
+                distance_km=dist_km,
                 quota=quota,
                 cover=(x.get("campaignHeadPhotoUrl") or det.get("campaignHeadPhotoUrl") or "").strip(),
                 description=desc,
@@ -270,19 +309,23 @@ def fetch_nike(city: str) -> list[Activity]:
                 if url and url.startswith("http") and url not in imgs:
                     imgs.append(url)
 
-        extra_parts = [p for p in ((x.get("Type") or "").strip(), f"{det['Mileage']}km" if det.get("Mileage") else "") if p]
+        name = (x.get("Name") or "").strip()
+        desc_text = "\n\n".join(desc_parts)
+        dist_label, dist_km = _extract_distance(det.get("Mileage"), name, desc_text)
         result.append(
             Activity(
                 brand="NIKE",
                 id=act_id,
-                name=(x.get("Name") or "").strip(),
+                name=name,
                 status=status,
                 active=active,
                 event_time=_fmt_range(x.get("BeginTime") or "", x.get("EndTime") or ""),
                 reg_begin=_fmt_dt(x.get("ReBeginTime") or ""),
                 reg_end=_fmt_dt(x.get("ReEndTime") or ""),
                 location=location,
-                extra=" · ".join(extra_parts),
+                extra=(x.get("Type") or "").strip(),
+                distance=dist_label,
+                distance_km=dist_km,
                 quota=quota,
                 cover=(x.get("CoverImgUrl") or det.get("CoverImgUrl") or "").strip(),
                 description="\n\n".join(desc_parts),
@@ -351,13 +394,16 @@ def fetch_on(city: str) -> list[Activity]:
         loc = " / ".join(p for p in ((x.get("location") or "").strip(), (x.get("address") or "").strip()) if p)
         tname = (x.get("type") or {}).get("name") or ""
         quota = f"限{x['maxParticipantCount']}人" if x.get("maxParticipantCount") else ""
+        name = (x.get("name") or "").strip()
         desc_parts = [p for p in ((x.get("slogan") or "").strip(), (x.get("description") or "").strip()) if p]
+        desc_text = "\n\n".join(desc_parts)
+        dist_label, dist_km = _extract_distance(None, name, desc_text)
         posters = [u for u in (x.get("posterImages") or []) if isinstance(u, str) and u.startswith("http")]
         result.append(
             Activity(
                 brand="ON",
                 id=str(x.get("id", "")),
-                name=(x.get("name") or "").strip(),
+                name=name,
                 status=status,
                 active=raw_status != "ENDED",
                 event_time=_fmt_range(start_s, end_s),
@@ -365,6 +411,8 @@ def fetch_on(city: str) -> list[Activity]:
                 reg_end=_fmt_epoch(x.get("registrationEnd")),
                 location=loc,
                 extra=tname,
+                distance=dist_label,
+                distance_km=dist_km,
                 quota=quota,
                 cover=(x.get("listImage") or "").strip(),
                 description="\n\n".join(desc_parts),
