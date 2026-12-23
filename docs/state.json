@@ -32,13 +32,13 @@
   "adidas:ME261221002": {
     "brand": "adidas",
     "name": "NJE800(金银尊)苏河6K舒适夜跑",
-    "status": "活动未开始",
+    "status": "报名截止",
     "event_time": "2026-12-23 19:00 ~ 21:00"
   },
   "adidas:ME261221001": {
     "brand": "adidas",
     "name": "NJE800苏河6K舒适夜跑",
-    "status": "活动未开始",
+    "status": "报名截止",
     "event_time": "2026-12-23 19:00 ~ 21:00"
   },
   "adidas:ME261201033": {
@@ -472,5 +472,11 @@
     "name": "NJE800宝成桥15K有氧跑",
     "status": "报名未开始",
     "event_time": "2027-01-02 14:00 ~ 17:00"
+  },
+  "adidas:ME261223007": {
+    "brand": "adidas",
+    "name": "NJE800 | 岁末苏河寻光夜跑",
+    "status": "报名未开始",
+    "event_time": "2026-12-31 19:00 ~ 21:00"
   }
 }
