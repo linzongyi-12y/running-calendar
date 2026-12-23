@@ -54,6 +54,13 @@ def main() -> None:
     activities, errors = fetch_all(brands, city)
     now_str = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S")
 
+    # 某品牌本次抓取失败时（如 GitHub Actions 海外 IP 遇 403），保留其上次数据避免页面清空
+    merged = [asdict(a) for a in activities]
+    if errors and DATA_PATH.exists():
+        failed_lower = {k.lower() for k in errors}
+        old_items = json.loads(DATA_PATH.read_text("utf-8")).get("activities") or []
+        merged.extend(x for x in old_items if str(x.get("brand", "")).lower() in failed_lower)
+
     DOCS_DIR.mkdir(exist_ok=True)
     payload = {
         "updated_at": now_str,
@@ -61,7 +68,7 @@ def main() -> None:
         "city": city,
         "brands": brands,
         "errors": errors,
-        "activities": [asdict(a) for a in activities],
+        "activities": merged,
     }
     DATA_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     active_count = sum(1 for a in activities if a.active)
