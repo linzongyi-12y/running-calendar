@@ -1,8 +1,8 @@
-"""各品牌公开活动列表查询（纯标准库，无需登录、无签名）。
+"""各品牌公开活动列表与详情查询（纯标准库，无需登录、无签名）。
 
 支持品牌：
-  - adidas (adiClub): consumer-hub.adidas.com.cn 公开访客接口
-  - nike (跑百巷 RHL): min.djtjonline.cn 公开活动分页接口
+  - adidas (adiClub): consumer-hub.adidas.com.cn 公开访客列表 + 详情接口
+  - nike (跑百巷 RHL): min.djtjonline.cn 公开活动分页 + 详情接口
   - on (昂跑): wechat-gateway.on-running.cn 公开 GraphQL 接口
 """
 from __future__ import annotations
@@ -10,11 +10,11 @@ from __future__ import annotations
 import json
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
 TZ_CN = timezone(timedelta(hours=8))
-
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 TIMEOUT = 15
 
@@ -31,6 +31,10 @@ class Activity:
     reg_end: str
     location: str
     extra: str = ""
+    quota: str = ""
+    cover: str = ""
+    description: str = ""
+    images: list[str] = field(default_factory=list)
 
     @property
     def key(self) -> str:
@@ -93,6 +97,35 @@ def _fmt_range(start: str, end: str) -> str:
 ADIDAS_BASE = "https://consumer-hub.adidas.com.cn/v1/adiclub/public/visitor/exercise"
 
 
+def _parse_adidas_desc(raw: str) -> tuple[str, list[str]]:
+    if not raw:
+        return "", []
+    try:
+        parsed = json.loads(raw)
+    except Exception:
+        return raw.strip(), []
+    texts: list[str] = []
+    imgs: list[str] = []
+    for block in parsed.get("detailList") or []:
+        t = (block.get("type") or "").lower()
+        val = (block.get("Value") or block.get("value") or "").strip()
+        if not val:
+            continue
+        if t == "image" or val.startswith("http"):
+            imgs.append(val)
+        else:
+            texts.append(val)
+    return "\n\n".join(texts), imgs
+
+
+def _fetch_adidas_detail(code: str) -> dict:
+    try:
+        qs = urllib.parse.urlencode({"campaignCode": code, "channel": "MemberHub", "subChannel": "AdiClub"})
+        return _json_request(f"{ADIDAS_BASE}/common/detail?{qs}", headers={"xweb_xhr": "1"}).get("data") or {}
+    except Exception:
+        return {}
+
+
 def fetch_adidas(city: str) -> list[Activity]:
     cond = _json_request(
         f"{ADIDAS_BASE}/filter-conditions/query?channel=MemberHub&subChannel=AdiClub",
@@ -117,29 +150,56 @@ def fetch_adidas(city: str) -> list[Activity]:
         },
         headers={"xweb_xhr": "1"},
     )
+    raw_items = resp.get("data") or []
+    active_codes = [str(x.get("campaignCode", "")) for x in raw_items if x.get("exerciseStatus") != "ended"]
+    details: dict[str, dict] = {}
+    if active_codes:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for code, det in zip(active_codes, pool.map(_fetch_adidas_detail, active_codes)):
+                details[code] = det
+
     result: list[Activity] = []
-    for x in resp.get("data") or []:
+    for x in raw_items:
+        code = str(x.get("campaignCode", ""))
         ex_status = x.get("exerciseStatus") or ""
         status_name = x.get("exerciseStatusName") or ex_status
+        det = details.get(code) or {}
+        desc, imgs = _parse_adidas_desc(det.get("campaignDetailDescriptions") or "")
+        quota = ""
+        if det.get("signLimitNums"):
+            quota = f"{det.get('signNums', 0)}/{det['signLimitNums']}"
         result.append(
             Activity(
                 brand="adidas",
-                id=str(x.get("campaignCode", "")),
+                id=code,
                 name=(x.get("campaignName") or "").strip(),
                 status=status_name,
                 active=ex_status != "ended",
                 event_time=_fmt_range(x.get("campaignEffectiveTime") or "", x.get("campaignExpireTime") or ""),
                 reg_begin=(x.get("signBeginTime") or "")[:16],
                 reg_end=(x.get("signEndTime") or "")[:16],
-                location=(x.get("detailAddress") or x.get("cityName") or "").strip(),
+                location=(det.get("detailAddress") or x.get("detailAddress") or x.get("cityName") or "").strip(),
                 extra=x.get("exerciseTagName") or "",
+                quota=quota,
+                cover=(x.get("campaignHeadPhotoUrl") or det.get("campaignHeadPhotoUrl") or "").strip(),
+                description=desc,
+                images=imgs,
             )
         )
     return result
 
 
 # ---------- NIKE (跑百巷 RHL) ----------
-NIKE_URL = "https://min.djtjonline.cn/RHL/Mobile/ActivityInfo/Page"
+NIKE_LIST_URL = "https://min.djtjonline.cn/RHL/Mobile/ActivityInfo/Page"
+NIKE_DETAIL_URL = "https://min.djtjonline.cn/RHL/Mobile/ActivityInfo/Detail"
+
+
+def _fetch_nike_detail(act_id: str) -> dict:
+    try:
+        qs = urllib.parse.urlencode({"id": act_id})
+        return _json_request(f"{NIKE_DETAIL_URL}?{qs}").get("data") or {}
+    except Exception:
+        return {}
 
 
 def fetch_nike(city: str) -> list[Activity]:
@@ -157,36 +217,76 @@ def fetch_nike(city: str) -> list[Activity]:
             "pageSize": 30,
         }
     )
-    resp = _json_request(f"{NIKE_URL}?{qs}")
+    resp = _json_request(f"{NIKE_LIST_URL}?{qs}")
     items = (resp.get("data") or {}).get("data") or []
     now = datetime.now(TZ_CN)
+
+    ids = [str(x.get("Id", "")) for x in items]
+    details: dict[str, dict] = {}
+    if ids:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for act_id, det in zip(ids, pool.map(_fetch_nike_detail, ids)):
+                details[act_id] = det
+
     result: list[Activity] = []
     for x in items:
+        act_id = str(x.get("Id", ""))
+        det = details.get(act_id) or {}
         raw_status = (x.get("Status") or "").strip()
         end_dt = _parse_dt(x.get("EndTime") or "")
         reg_begin_dt = _parse_dt(x.get("ReBeginTime") or "")
         reg_end_dt = _parse_dt(x.get("ReEndTime") or "")
-        # 跑百巷列表接口把未开始报名的活动也标成「报名中」，需按北京时间对比报名窗口
+
+        limit_n = det.get("LimitNum")
+        reg_n = det.get("RegisterNum")
+        surplus_n = det.get("SurplusNum")
+        quota = f"{reg_n}/{limit_n}" if limit_n else ""
+
+        # 跑百巷列表接口把未开始报名的活动也标成「报名中」，需按北京时间对比报名窗口与剩余名额
         if "结束" in raw_status or (end_dt and now > end_dt):
             status, active = "已结束", False
         elif reg_begin_dt and now < reg_begin_dt:
             status, active = "报名未开始", True
         elif reg_end_dt and now > reg_end_dt:
             status, active = "报名截止", True
+        elif limit_n and surplus_n is not None and int(surplus_n) <= 0:
+            status, active = "名额已满", True
         else:
             status, active = raw_status or "报名中", True
+
+        addr_parts = [p for p in ((det.get("Region") or "").strip(), (det.get("Addr") or "").strip()) if p]
+        location = " ".join(addr_parts) if addr_parts else city_name
+
+        desc_parts = []
+        if (det.get("Describe") or "").strip():
+            desc_parts.append(det["Describe"].strip())
+        if (det.get("Notice") or "").strip():
+            desc_parts.append("【活动须知】\n" + det["Notice"].strip())
+
+        imgs: list[str] = []
+        for field_name in ("ImgUrlList1", "ImgUrlList2"):
+            for entry in det.get(field_name) or []:
+                url = entry if isinstance(entry, str) else (entry.get("Url") or entry.get("url") or "")
+                if url and url.startswith("http") and url not in imgs:
+                    imgs.append(url)
+
+        extra_parts = [p for p in ((x.get("Type") or "").strip(), f"{det['Mileage']}km" if det.get("Mileage") else "") if p]
         result.append(
             Activity(
                 brand="NIKE",
-                id=str(x.get("Id", "")),
+                id=act_id,
                 name=(x.get("Name") or "").strip(),
                 status=status,
                 active=active,
                 event_time=_fmt_range(x.get("BeginTime") or "", x.get("EndTime") or ""),
                 reg_begin=_fmt_dt(x.get("ReBeginTime") or ""),
                 reg_end=_fmt_dt(x.get("ReEndTime") or ""),
-                location=city_name,
-                extra=x.get("Type") or "",
+                location=location,
+                extra=" · ".join(extra_parts),
+                quota=quota,
+                cover=(x.get("CoverImgUrl") or det.get("CoverImgUrl") or "").strip(),
+                description="\n\n".join(desc_parts),
+                images=imgs,
             )
         )
     return result
@@ -203,8 +303,8 @@ ON_ACTIVITIES_QUERY = """query CommunityActivities($pageNumber: Int!, $pageSize:
   communityActivities(pageNumber: $pageNumber, pageSize: $pageSize, cityId: $cityId) {
     count
     data {
-      id name location address startTime endTime registrationStartAt registrationEnd
-      maxParticipantCount status registrationStatus
+      id name slogan description location address startTime endTime registrationStartAt registrationEnd
+      maxParticipantCount status registrationStatus listImage posterImages
       city { id name }
       type { id name }
     }
@@ -251,7 +351,8 @@ def fetch_on(city: str) -> list[Activity]:
         loc = " / ".join(p for p in ((x.get("location") or "").strip(), (x.get("address") or "").strip()) if p)
         tname = (x.get("type") or {}).get("name") or ""
         quota = f"限{x['maxParticipantCount']}人" if x.get("maxParticipantCount") else ""
-        extra = " ".join(p for p in (tname, quota) if p)
+        desc_parts = [p for p in ((x.get("slogan") or "").strip(), (x.get("description") or "").strip()) if p]
+        posters = [u for u in (x.get("posterImages") or []) if isinstance(u, str) and u.startswith("http")]
         result.append(
             Activity(
                 brand="ON",
@@ -263,7 +364,11 @@ def fetch_on(city: str) -> list[Activity]:
                 reg_begin=_fmt_epoch(x.get("registrationStartAt")),
                 reg_end=_fmt_epoch(x.get("registrationEnd")),
                 location=loc,
-                extra=extra,
+                extra=tname,
+                quota=quota,
+                cover=(x.get("listImage") or "").strip(),
+                description="\n\n".join(desc_parts),
+                images=posters,
             )
         )
     return result
