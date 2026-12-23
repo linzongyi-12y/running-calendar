@@ -198,6 +198,9 @@ def fetch_adidas(city: str) -> list[Activity]:
         code = str(x.get("campaignCode", ""))
         ex_status = x.get("exerciseStatus") or ""
         status_name = x.get("exerciseStatusName") or ex_status
+        # adidas 在报名截止后、开跑前返回「活动未开始」，统一展示为「报名截止」避免与「报名未开始」混淆
+        if status_name == "活动未开始":
+            status_name = "报名截止"
         det = details.get(code) or {}
         desc, imgs = _parse_adidas_desc(det.get("campaignDetailDescriptions") or "")
         quota = ""

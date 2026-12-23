@@ -432,7 +432,7 @@
       if (!a.active) return "status-full";
       const s = a.status || "";
       if (s.includes("进行中") || s === "报名中") return "status-open";
-      if (s.includes("未开始") || s.includes("即将")) return "status-soon";
+      if (s.includes("报名未开始") || s.includes("即将")) return "status-soon";
       return "status-full";
     }
 
@@ -507,7 +507,7 @@
         if (state.brand !== "ALL" && a.brand !== state.brand) return false;
         if (state.status === "ACTIVE" && !a.active) return false;
         if (state.status === "OPEN" && !(a.active && (a.status.includes("进行中") || a.status === "报名中"))) return false;
-        if (state.status === "SOON" && !(a.active && (a.status.includes("未开始") || a.status.includes("即将")))) return false;
+        if (state.status === "SOON" && !(a.active && (a.status.includes("报名未开始") || a.status.includes("即将")))) return false;
         if (q) {
           const hay = `${a.brand} ${a.name} ${a.location} ${a.extra} ${a.status} ${a.description || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
