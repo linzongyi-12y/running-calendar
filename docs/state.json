@@ -520,5 +520,17 @@
     "name": "跑百巷冬训速度训练- SGRC南花园",
     "status": "报名未开始",
     "event_time": "2027-01-19 19:04 ~ 21:04"
+  },
+  "NIKE:6232312e626b4d57b3e15bab63583743": {
+    "brand": "NIKE",
+    "name": "跑百巷力量训练-GCS",
+    "status": "报名未开始",
+    "event_time": "2027-01-05 19:30 ~ 21:30"
+  },
+  "NIKE:84bd3965cc3c4cd09a9d3bfbe0aabeb1": {
+    "brand": "NIKE",
+    "name": "跑百巷6-8k放松跑-GCS",
+    "status": "报名未开始",
+    "event_time": "2027-01-14 19:30 ~ 21:30"
   }
 }
