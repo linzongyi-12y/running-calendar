@@ -146,7 +146,7 @@
   "NIKE:01ffce77e27843ed8abb27836ebe7afd": {
     "brand": "NIKE",
     "name": "跑百巷速度训练-129训练营",
-    "status": "报名中",
+    "status": "报名截止",
     "event_time": "2026-12-24 18:45 ~ 20:30"
   },
   "NIKE:63d56b3ccf8a46a59d53675b6b9206de": {
@@ -484,5 +484,17 @@
     "name": "跑百巷力量训练-Heatwave",
     "status": "报名中",
     "event_time": "2026-12-26 12:00 ~ 13:00"
+  },
+  "NIKE:ed59c045451c4fe6834b50b5d9d73689": {
+    "brand": "NIKE",
+    "name": "跑百巷间歇训练-129训练营",
+    "status": "报名未开始",
+    "event_time": "2027-01-28 18:45 ~ 20:30"
+  },
+  "NIKE:88150652f7e241749991eda84e2c7899": {
+    "brand": "NIKE",
+    "name": "跑百巷疾速跑-黑练跑团",
+    "status": "报名未开始",
+    "event_time": "2027-01-28 19:00 ~ 20:30"
   }
 }
