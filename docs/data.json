@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 20:36:06",
+  "updated_at": "2026-12-24 21:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -1126,8 +1126,8 @@
       "brand": "ON",
       "id": "1691",
       "name": "为那些飞驰的瞬间｜2026告别场",
-      "status": "进行中",
-      "active": true,
+      "status": "已结束",
+      "active": false,
       "event_time": "2026-12-24 19:00 ~ 21:00",
       "reg_begin": "2026-12-20 08:30",
       "reg_end": "2026-12-23 12:20",
