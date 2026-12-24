@@ -496,5 +496,29 @@
     "name": "跑百巷疾速跑-黑练跑团",
     "status": "报名未开始",
     "event_time": "2027-01-28 19:00 ~ 20:30"
+  },
+  "NIKE:0ccbbc5abd534a62bcf2400cf54da353": {
+    "brand": "NIKE",
+    "name": "2027年新年跑“2027羊羊得意”- SGRC南花园",
+    "status": "报名未开始",
+    "event_time": "2027-01-03 14:00 ~ 16:00"
+  },
+  "NIKE:7a24b568ee62462cb43cd5c42cc94c43": {
+    "brand": "NIKE",
+    "name": "跑百巷冬训速度训练- SGRC南花园",
+    "status": "报名未开始",
+    "event_time": "2027-01-05 19:04 ~ 21:04"
+  },
+  "NIKE:fca37f462fcf4a52957709a094db4590": {
+    "brand": "NIKE",
+    "name": "跑百巷冬训节奏跑- SGRC南花园",
+    "status": "报名未开始",
+    "event_time": "2027-01-12 19:04 ~ 21:04"
+  },
+  "NIKE:88be9a0f494141cebf558b1df71c713b": {
+    "brand": "NIKE",
+    "name": "跑百巷冬训速度训练- SGRC南花园",
+    "status": "报名未开始",
+    "event_time": "2027-01-19 19:04 ~ 21:04"
   }
 }
