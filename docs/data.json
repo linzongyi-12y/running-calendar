@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 14:36:06",
+  "updated_at": "2026-12-25 15:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -26,26 +26,6 @@
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261106/9c6ef778ca2a43898705aa802c3ea088.jpg",
       "description": "📌    此通道为金银尊报名\n📌  【请穿着阿迪达斯产品出席活动】\n📌    由教练带领热身后，沿苏州河跑到外滩滨江道，穿过虹口杨浦黄浦江步道在上海国际时尚中心珍得巧克力剧场拍照留念后折返回店铺，实际总距离在22公里（半马）左右，沿途有滨江景点拍照，配速635-640，请穿着阿迪达斯装备参加。\n跑步距离相对比较长，考虑到天气因素，建议参加者平时保持长距离训练或半马成绩在2小时20分内\n13:50-14:00  更衣签到\n14:00-14:10  活动暖场\n14:10-14:20  跑前热身大合照\n14:20-16:40  虹口滨江半马有氧跑\n16:45-17:00  拉伸签出",
       "images": []
-    },
-    {
-      "brand": "adidas",
-      "id": "ME261221006",
-      "name": "徐汇滨江晨跑-1226",
-      "status": "报名已满员",
-      "active": true,
-      "event_time": "2026-12-26 08:30 ~ 10:30",
-      "reg_begin": "2026-12-21 15:00",
-      "reg_end": "2026-12-25 15:00",
-      "location": "龙腾大道阿迪达斯RUNBASE",
-      "extra": "日常跑",
-      "distance": "",
-      "distance_km": null,
-      "quota": "50/50",
-      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261221/7399c3cf3c7a4210a0deceffceb8b47e.png",
-      "description": "",
-      "images": [
-        "https://consumer-hub.static.adidas.com.cn/campaign/20261221/ebcb41d917164aaa89f943c0b700bf49.jpg"
-      ]
     },
     {
       "brand": "adidas",
@@ -214,6 +194,26 @@
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20260309/72d409c147d84616a19cd54cc71d0bcc.jpg",
       "description": "📌  【此通道为金银尊报名】\n📌【请穿着全套阿迪达斯装备参加活动】\n📌  由教练带领60分钟跑者核心肌群的强化，前后7分钟热身和训练后拉伸，利用药球，弹力带训练增强身体核心力量和稳定性，动物流动作体验，总训练时间60分钟，每组动作持续60秒，间歇时间会展示下一组动作，通过核心动作增强跑者小肌群能力，改善跑步经济性，改善跑姿，避免受伤，训练结束后用泡沫轴按摩放松。\n18:45-19:00  活动前签到更衣暖场\n19:00-19:10  开场白和运动前热身\n19:25-20:30  60分钟跑者核心训练\n20:30-20:45  泡沫轴按摩放松\n20:45-21:00  活动结束拍照签出",
       "images": []
+    },
+    {
+      "brand": "adidas",
+      "id": "ME261221006",
+      "name": "徐汇滨江晨跑-1226",
+      "status": "报名截止",
+      "active": true,
+      "event_time": "2026-12-26 08:30 ~ 10:30",
+      "reg_begin": "2026-12-21 15:00",
+      "reg_end": "2026-12-25 15:00",
+      "location": "龙腾大道阿迪达斯RUNBASE",
+      "extra": "日常跑",
+      "distance": "",
+      "distance_km": null,
+      "quota": "50/50",
+      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261221/7399c3cf3c7a4210a0deceffceb8b47e.png",
+      "description": "",
+      "images": [
+        "https://consumer-hub.static.adidas.com.cn/campaign/20261221/ebcb41d917164aaa89f943c0b700bf49.jpg"
+      ]
     },
     {
       "brand": "adidas",
