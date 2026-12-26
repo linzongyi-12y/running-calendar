@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 19:36:06",
+  "updated_at": "2026-12-26 20:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -469,7 +469,7 @@
       "brand": "NIKE",
       "id": "05b3f0139ee54b7392b7eb55c1e32477",
       "name": "跑百巷耐力跑-黑练跑团",
-      "status": "报名中",
+      "status": "报名截止",
       "active": true,
       "event_time": "2026-12-27 07:00 ~ 09:00",
       "reg_begin": "2026-12-23 12:00",
