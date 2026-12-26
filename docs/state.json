@@ -2,7 +2,7 @@
   "adidas:ME261214016": {
     "brand": "adidas",
     "name": "NJE800(金银尊)杨浦滨江道半马跑",
-    "status": "报名进行中",
+    "status": "报名截止",
     "event_time": "2026-12-26 14:00 ~ 17:00"
   },
   "adidas:ME261214024": {
@@ -26,7 +26,7 @@
   "adidas:ME261214015": {
     "brand": "adidas",
     "name": "NJE800杨浦滨江道半马跑",
-    "status": "报名已满员",
+    "status": "报名截止",
     "event_time": "2026-12-26 14:00 ~ 17:00"
   },
   "adidas:ME261221002": {
@@ -476,7 +476,7 @@
   "adidas:ME261223007": {
     "brand": "adidas",
     "name": "NJE800 | 岁末苏河寻光夜跑",
-    "status": "报名未开始",
+    "status": "报名进行中",
     "event_time": "2026-12-31 19:00 ~ 21:00"
   },
   "NIKE:c8fc97e9b4c04d4ea695379303bfdf7c": {
@@ -544,5 +544,11 @@
     "name": "跑百巷10k轻松跑-RCC跑者生涯",
     "status": "报名未开始",
     "event_time": "2027-01-16 13:00 ~ 15:00"
+  },
+  "NIKE:c7cabad8c5774b70a5f379a49d7fb745": {
+    "brand": "NIKE",
+    "name": "跑百巷新年鱼丸跑- OO？& 逃跑计划 & TR顺手捡",
+    "status": "报名未开始",
+    "event_time": "2027-01-23 09:00 ~ 11:00"
   }
 }
