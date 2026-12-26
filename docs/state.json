@@ -501,7 +501,7 @@
     "brand": "NIKE",
     "name": "2027年新年跑“2027羊羊得意”- SGRC南花园",
     "status": "报名未开始",
-    "event_time": "2027-01-03 14:00 ~ 16:00"
+    "event_time": "2027-01-03 14:30 ~ 17:00"
   },
   "NIKE:7a24b568ee62462cb43cd5c42cc94c43": {
     "brand": "NIKE",
@@ -550,5 +550,11 @@
     "name": "跑百巷新年鱼丸跑- OO？& 逃跑计划 & TR顺手捡",
     "status": "报名未开始",
     "event_time": "2027-01-23 09:00 ~ 11:00"
+  },
+  "NIKE:6b36b8ddecca4775b59b5fbdc92acee7": {
+    "brand": "NIKE",
+    "name": "跑百巷跑个羊 咩？- 逃跑计划",
+    "status": "报名未开始",
+    "event_time": "2027-01-17 09:00 ~ 11:00"
   }
 }
