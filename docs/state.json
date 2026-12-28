@@ -562,5 +562,23 @@
     "name": "RHL January Saturday LSD- ANEMOS",
     "status": "报名未开始",
     "event_time": "2027-01-09 15:00 ~ 17:00"
+  },
+  "NIKE:b0e2a69341af4faf9a00d864daec3608": {
+    "brand": "NIKE",
+    "name": "ELRC综合体能跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-06 19:00 ~ 21:00"
+  },
+  "NIKE:8ee1591d2e374f289323da7b6880d18b": {
+    "brand": "NIKE",
+    "name": "ELRC综合体能跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-13 19:00 ~ 21:00"
+  },
+  "NIKE:985bffbaf24541629489748a4fe0acd9": {
+    "brand": "NIKE",
+    "name": "ELRC综合体能跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-20 19:00 ~ 21:00"
   }
 }
