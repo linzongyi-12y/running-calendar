@@ -580,5 +580,11 @@
     "name": "ELRC综合体能跑",
     "status": "报名未开始",
     "event_time": "2027-01-20 19:00 ~ 21:00"
+  },
+  "NIKE:cfe1364afaba485d947d0982522dafad": {
+    "brand": "NIKE",
+    "name": "跑百巷三九天驱寒捡跑-Trash Running顺手捡跑团",
+    "status": "报名未开始",
+    "event_time": "2027-01-09 14:00 ~ 16:00"
   }
 }
