@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 22:36:05",
+  "updated_at": "2026-12-28 23:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -67,6 +67,26 @@
         "https://consumer-hub.static.adidas.com.cn/campaign/20261223/e9f5325fbdb1434ba698f5e4cbdf3ec0.jpg",
         "https://consumer-hub.static.adidas.com.cn/campaign/20261223/bc1f5f2088224ac39e96bc0ee3c715c7.jpg",
         "https://consumer-hub.static.adidas.com.cn/campaign/20261223/8c94301a38244974bff53d1648c03d1f.jpg"
+      ]
+    },
+    {
+      "brand": "adidas",
+      "id": "ME261228007",
+      "name": "2027迎新跑",
+      "status": "报名未开始",
+      "active": true,
+      "event_time": "2027-01-01 08:00 ~ 11:30",
+      "reg_begin": "2026-12-29 07:00",
+      "reg_end": "2026-12-31 17:00",
+      "location": "锦绣路701号世纪公园3号门",
+      "extra": "竞速跑",
+      "distance": "",
+      "distance_km": null,
+      "quota": "0/120",
+      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261228/d521f949319944c486a85ae882018b79.png",
+      "description": "",
+      "images": [
+        "https://consumer-hub.static.adidas.com.cn/campaign/20261228/84559757d3384ceb8d6c2755aeff2b3a.jpg"
       ]
     },
     {
@@ -287,8 +307,8 @@
     },
     {
       "brand": "adidas",
-      "id": "ME261214014",
-      "name": "NJE800跑者核心小肌群训练",
+      "id": "ME261214024",
+      "name": "NJE800(金银尊)跑者核心小肌群训练",
       "status": "活动已结束\t",
       "active": false,
       "event_time": "2026-12-25 19:00 ~ 21:00",
@@ -305,8 +325,8 @@
     },
     {
       "brand": "adidas",
-      "id": "ME261214024",
-      "name": "NJE800(金银尊)跑者核心小肌群训练",
+      "id": "ME261214014",
+      "name": "NJE800跑者核心小肌群训练",
       "status": "活动已结束\t",
       "active": false,
       "event_time": "2026-12-25 19:00 ~ 21:00",
