@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 18:36:06",
+  "updated_at": "2026-12-29 19:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -231,7 +231,7 @@
       "brand": "adidas",
       "id": "ME261223002",
       "name": "NJE800跑者核心药球训练",
-      "status": "报名截止",
+      "status": "活动进行中",
       "active": true,
       "event_time": "2026-12-29 19:00 ~ 21:00",
       "reg_begin": "2026-12-27 12:00",
@@ -249,7 +249,7 @@
       "brand": "adidas",
       "id": "ME261223003",
       "name": "NJE800(金银尊)跑者核心药球训练",
-      "status": "报名截止",
+      "status": "活动进行中",
       "active": true,
       "event_time": "2026-12-29 19:00 ~ 21:00",
       "reg_begin": "2026-12-27 12:00",
