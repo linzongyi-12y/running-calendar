@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 18:06:07",
+  "updated_at": "2026-12-29 18:36:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -22,7 +22,7 @@
       "extra": "竞速跑",
       "distance": "",
       "distance_km": null,
-      "quota": "76/120",
+      "quota": "75/120",
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261228/d521f949319944c486a85ae882018b79.png",
       "description": "",
       "images": [
@@ -276,7 +276,7 @@
       "extra": "门店精品小课",
       "distance": "",
       "distance_km": null,
-      "quota": "46/60",
+      "quota": "20/60",
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261214/36890cfdf36343d5a923d9b67d3533c9.jpg",
       "description": "",
       "images": [
