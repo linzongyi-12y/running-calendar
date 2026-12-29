@@ -206,7 +206,7 @@
   "NIKE:d5043e1b7613495f9178163610ae48d8": {
     "brand": "NIKE",
     "name": "跑百巷节奏跑-SGRC南花园",
-    "status": "报名中",
+    "status": "报名截止",
     "event_time": "2026-12-29 19:04 ~ 21:00"
   },
   "NIKE:47aa0eeb3c5b46ed836fd1786121b5a1": {
@@ -446,13 +446,13 @@
   "adidas:ME261223003": {
     "brand": "adidas",
     "name": "NJE800(金银尊)跑者核心药球训练",
-    "status": "报名已满员",
+    "status": "报名截止",
     "event_time": "2026-12-29 19:00 ~ 21:00"
   },
   "adidas:ME261223002": {
     "brand": "adidas",
     "name": "NJE800跑者核心药球训练",
-    "status": "报名已满员",
+    "status": "报名截止",
     "event_time": "2026-12-29 19:00 ~ 21:00"
   },
   "adidas:ME261223004": {
@@ -464,19 +464,19 @@
   "adidas:ME261223006": {
     "brand": "adidas",
     "name": "NJE800(金银尊)宝成桥15K有氧跑",
-    "status": "报名未开始",
+    "status": "报名已满员",
     "event_time": "2027-01-02 14:00 ~ 17:00"
   },
   "adidas:ME261223005": {
     "brand": "adidas",
     "name": "NJE800宝成桥15K有氧跑",
-    "status": "报名未开始",
+    "status": "报名已满员",
     "event_time": "2027-01-02 14:00 ~ 17:00"
   },
   "adidas:ME261223007": {
     "brand": "adidas",
     "name": "NJE800 | 岁末苏河寻光夜跑",
-    "status": "报名已满员",
+    "status": "报名截止",
     "event_time": "2026-12-31 19:00 ~ 21:00"
   },
   "NIKE:c8fc97e9b4c04d4ea695379303bfdf7c": {
@@ -590,7 +590,55 @@
   "adidas:ME261228007": {
     "brand": "adidas",
     "name": "2027迎新跑",
-    "status": "报名未开始",
+    "status": "报名进行中",
     "event_time": "2027-01-01 08:00 ~ 11:30"
+  },
+  "adidas:ME261229007": {
+    "brand": "adidas",
+    "name": "NJE800(金银尊)室内HIIT训练",
+    "status": "报名未开始",
+    "event_time": "2027-01-05 19:00 ~ 21:00"
+  },
+  "adidas:ME261229006": {
+    "brand": "adidas",
+    "name": "NJE800室内HIIT训练",
+    "status": "报名未开始",
+    "event_time": "2027-01-05 19:00 ~ 21:00"
+  },
+  "adidas:ME261229005": {
+    "brand": "adidas",
+    "name": "NJE800苏河百合桥8K夜跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-06 19:00 ~ 21:00"
+  },
+  "adidas:ME261229004": {
+    "brand": "adidas",
+    "name": "NJE800苏河百合桥8K夜跑（金银尊）",
+    "status": "报名未开始",
+    "event_time": "2027-01-06 19:00 ~ 21:00"
+  },
+  "adidas:ME261229010": {
+    "brand": "adidas",
+    "name": "NJE800(金银尊)跑者核心小肌群训练",
+    "status": "报名未开始",
+    "event_time": "2027-01-08 19:00 ~ 21:00"
+  },
+  "adidas:ME261229008": {
+    "brand": "adidas",
+    "name": "NJE800跑者核心小肌群训练",
+    "status": "报名未开始",
+    "event_time": "2027-01-08 19:00 ~ 21:00"
+  },
+  "adidas:ME261229013": {
+    "brand": "adidas",
+    "name": "NJE800(金银尊)虹口15K有氧跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-09 14:00 ~ 17:00"
+  },
+  "adidas:ME261229012": {
+    "brand": "adidas",
+    "name": "NJE800虹口滨江15K探索有氧跑",
+    "status": "报名未开始",
+    "event_time": "2027-01-09 14:00 ~ 17:00"
   }
 }
