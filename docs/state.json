@@ -212,7 +212,7 @@
   "NIKE:47aa0eeb3c5b46ed836fd1786121b5a1": {
     "brand": "NIKE",
     "name": "跑百巷轻松街区跑 - ELRC",
-    "status": "报名中",
+    "status": "报名截止",
     "event_time": "2026-12-30 19:00 ~ 21:00"
   },
   "NIKE:a66b5d55eee54e76b319b47602d42bb3": {
@@ -230,7 +230,7 @@
   "NIKE:05cdebff111640fe81d41692071f1d76": {
     "brand": "NIKE",
     "name": "跑百巷力量训练-Heatwave",
-    "status": "报名未开始",
+    "status": "名额已满",
     "event_time": "2027-01-02 11:00 ~ 12:00"
   },
   "NIKE:85b0ff4d8b974372a66cfb8a76f0be9b": {
@@ -458,7 +458,7 @@
   "adidas:ME261223004": {
     "brand": "adidas",
     "name": "NJE800跑者核心小肌群训练",
-    "status": "报名未开始",
+    "status": "报名已满员",
     "event_time": "2027-01-01 19:00 ~ 21:00"
   },
   "adidas:ME261223006": {
@@ -500,7 +500,7 @@
   "NIKE:0ccbbc5abd534a62bcf2400cf54da353": {
     "brand": "NIKE",
     "name": "2027年新年跑“2027羊羊得意”- SGRC南花园",
-    "status": "报名未开始",
+    "status": "名额已满",
     "event_time": "2027-01-03 14:30 ~ 17:00"
   },
   "NIKE:7a24b568ee62462cb43cd5c42cc94c43": {
@@ -644,7 +644,7 @@
   "adidas:ME261230002": {
     "brand": "adidas",
     "name": "NJE800(金银尊)跑者核心药球训练",
-    "status": "报名未开始",
+    "status": "报名已满员",
     "event_time": "2027-01-01 19:00 ~ 21:00"
   }
 }
