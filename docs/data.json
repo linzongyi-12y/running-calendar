@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 12:06:06",
+  "updated_at": "2026-12-30 12:36:05",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -22,7 +22,7 @@
       "extra": "竞速跑",
       "distance": "",
       "distance_km": null,
-      "quota": "100/120",
+      "quota": "103/120",
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261228/d521f949319944c486a85ae882018b79.png",
       "description": "",
       "images": [
