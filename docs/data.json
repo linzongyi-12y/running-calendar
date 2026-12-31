@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 23:36:07",
+  "updated_at": "2027-01-01 00:06:06",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -244,24 +244,6 @@
       "images": [
         "https://consumer-hub.static.adidas.com.cn/campaign/20261228/84559757d3384ceb8d6c2755aeff2b3a.jpg"
       ]
-    },
-    {
-      "brand": "adidas",
-      "id": "ME261208038",
-      "name": "NJE800初见局 | 苏河5km舒适跑",
-      "status": "活动已结束\t",
-      "active": false,
-      "event_time": "2026-12-16 19:00 ~ 21:00",
-      "reg_begin": "2026-12-08 12:00",
-      "reg_end": "2026-12-12 12:00",
-      "location": "南京东路800号阿迪达斯一楼健身中心",
-      "extra": "门店精品小课",
-      "distance": "5 km",
-      "distance_km": 5.0,
-      "quota": "",
-      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261208/f1f6e295b5d9420ba785be8903934f29.jpg",
-      "description": "",
-      "images": []
     },
     {
       "brand": "adidas",
