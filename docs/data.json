@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 08:16:01",
+  "updated_at": "2026-12-31 15:00:20",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -15,7 +15,7 @@
       "brand": "NIKE",
       "id": "a66b5d55eee54e76b319b47602d42bb3",
       "name": "跑百巷速度训练-129训练营",
-      "status": "报名中",
+      "status": "报名截止",
       "active": true,
       "event_time": "2026-12-31 18:45 ~ 20:30",
       "reg_begin": "2026-12-28 12:00",
