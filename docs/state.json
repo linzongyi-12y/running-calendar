@@ -224,7 +224,7 @@
   "NIKE:a99b5c22e96040c69a7e8f20d8d27ce9": {
     "brand": "NIKE",
     "name": "跑百巷隆德路马拉松-黑练跑团",
-    "status": "名额已满",
+    "status": "报名截止",
     "event_time": "2027-01-01 06:45 ~ 11:00"
   },
   "NIKE:05cdebff111640fe81d41692071f1d76": {
@@ -476,7 +476,7 @@
   "adidas:ME261223007": {
     "brand": "adidas",
     "name": "NJE800 | 岁末苏河寻光夜跑",
-    "status": "报名截止",
+    "status": "活动已结束\t",
     "event_time": "2026-12-31 19:00 ~ 21:00"
   },
   "NIKE:c8fc97e9b4c04d4ea695379303bfdf7c": {
@@ -590,7 +590,7 @@
   "adidas:ME261228007": {
     "brand": "adidas",
     "name": "2027迎新跑",
-    "status": "报名进行中",
+    "status": "报名截止",
     "event_time": "2027-01-01 08:00 ~ 11:30"
   },
   "adidas:ME261229007": {
