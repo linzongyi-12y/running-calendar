@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 17:59:30",
+  "updated_at": "2027-01-02 02:00:16",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -15,7 +15,7 @@
       "brand": "NIKE",
       "id": "05cdebff111640fe81d41692071f1d76",
       "name": "跑百巷力量训练-Heatwave",
-      "status": "报名中",
+      "status": "报名截止",
       "active": true,
       "event_time": "2027-01-02 11:00 ~ 12:00",
       "reg_begin": "2026-12-30 12:00",
