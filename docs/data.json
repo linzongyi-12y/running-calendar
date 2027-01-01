@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:06:06",
+  "updated_at": "2027-01-01 11:36:08",
   "timezone": "Asia/Shanghai",
   "city": "上海",
   "brands": [
@@ -224,26 +224,6 @@
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20260210/671cfe161189459b83af20a3232e7e96.jpg",
       "description": "📌【请穿着全套阿迪达斯装备参加活动】\n📌  由教练带领热身后，沿苏州河跑到北外滩虹口滨江道，从虹口的繁华到杨浦的怀旧，在杨浦渔人码头折返回店铺，距离在15公里左右，沿途欣赏苏州河，虹口滨江和杨浦厂区旧址风景，在景点拍照合影，配速640，可以通过LSD跑增强身体有氧能力。\n13:50-14:00 集合更衣签到\n14:05-14:15 跑前热身暖场&拍照合影\n16:25-16:35 15K虹口滨江有氧跑\n16:35-16:45 跑完拉伸签出",
       "images": []
-    },
-    {
-      "brand": "adidas",
-      "id": "ME261228007",
-      "name": "2027迎新跑",
-      "status": "活动进行中",
-      "active": true,
-      "event_time": "2027-01-01 08:00 ~ 11:30",
-      "reg_begin": "2026-12-29 07:00",
-      "reg_end": "2026-12-31 17:00",
-      "location": "锦绣路701号世纪公园3号门",
-      "extra": "竞速跑",
-      "distance": "",
-      "distance_km": null,
-      "quota": "117/120",
-      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261228/d521f949319944c486a85ae882018b79.png",
-      "description": "",
-      "images": [
-        "https://consumer-hub.static.adidas.com.cn/campaign/20261228/84559757d3384ceb8d6c2755aeff2b3a.jpg"
-      ]
     },
     {
       "brand": "adidas",
@@ -494,6 +474,24 @@
       "distance_km": null,
       "quota": "",
       "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261214/36890cfdf36343d5a923d9b67d3533c9.jpg",
+      "description": "",
+      "images": []
+    },
+    {
+      "brand": "adidas",
+      "id": "ME261228007",
+      "name": "2027迎新跑",
+      "status": "活动已结束\t",
+      "active": false,
+      "event_time": "2027-01-01 08:00 ~ 11:30",
+      "reg_begin": "2026-12-29 07:00",
+      "reg_end": "2026-12-31 17:00",
+      "location": "锦绣路701号世纪公园3号门",
+      "extra": "竞速跑",
+      "distance": "",
+      "distance_km": null,
+      "quota": "",
+      "cover": "https://consumer-hub.static.adidas.com.cn/campaign/20261228/d521f949319944c486a85ae882018b79.png",
       "description": "",
       "images": []
     },
