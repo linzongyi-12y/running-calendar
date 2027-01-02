@@ -458,7 +458,7 @@
   "adidas:ME261223004": {
     "brand": "adidas",
     "name": "NJE800跑者核心小肌群训练",
-    "status": "报名截止",
+    "status": "活动已结束\t",
     "event_time": "2027-01-01 19:00 ~ 21:00"
   },
   "adidas:ME261223006": {
@@ -644,7 +644,7 @@
   "adidas:ME261230002": {
     "brand": "adidas",
     "name": "NJE800(金银尊)跑者核心药球训练",
-    "status": "报名截止",
+    "status": "活动已结束\t",
     "event_time": "2027-01-01 19:00 ~ 21:00"
   },
   "NIKE:65a9ec85e26b4536b3245a9dd1ad5849": {
@@ -652,5 +652,17 @@
     "name": "2027羊年迎新跑",
     "status": "报名未开始",
     "event_time": "2027-01-10 09:00 ~ 11:00"
+  },
+  "adidas:ME270101002": {
+    "brand": "adidas",
+    "name": "苏州河晨跑-0109",
+    "status": "报名进行中",
+    "event_time": "2027-01-09 08:00 ~ 10:30"
+  },
+  "adidas:ME270101001": {
+    "brand": "adidas",
+    "name": "摩羯星座跑-0108",
+    "status": "报名已满员",
+    "event_time": "2027-01-08 19:00 ~ 20:45"
   }
 }
